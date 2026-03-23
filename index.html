@@ -1,0 +1,2403 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PBMS — Physician Billing & Management Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <style>
+    /* ===== CSS CUSTOM PROPERTIES ===== */
+    :root {
+      --navy: #0B1F4B;
+      --navy-light: #122660;
+      --blue: #2563C8;
+      --sky: #4A90D9;
+      --gold: #C8A84B;
+      --gold-dark: #a88835;
+      --white: #FFFFFF;
+      --gray-bg: #F5F6F8;
+      --blue-bg: #EEF3FB;
+      --text-dark: #1a2340;
+      --text-mid: #4a5568;
+      --text-light: #718096;
+      --border: #e2e8f0;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --radius: 12px;
+      --shadow: 0 4px 24px rgba(11, 31, 75, 0.10);
+      --shadow-lg: 0 8px 40px rgba(11, 31, 75, 0.18);
+    }
+
+    /* ===== RESET & BASE ===== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text-dark);
+      background: var(--white);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      font-family: inherit;
+      border: none;
+      background: none;
+    }
+
+    /* ===== SCROLL REVEAL ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-d1 {
+      transition-delay: 0.1s;
+    }
+
+    .reveal-d2 {
+      transition-delay: 0.2s;
+    }
+
+    .reveal-d3 {
+      transition-delay: 0.3s;
+    }
+
+    .reveal-d4 {
+      transition-delay: 0.4s;
+    }
+
+    .reveal-d5 {
+      transition-delay: 0.5s;
+    }
+
+    .reveal-d6 {
+      transition-delay: 0.6s;
+    }
+
+    /* ===== HERO FADE-UP ===== */
+    .hero-anim {
+      opacity: 0;
+      transform: translateY(24px);
+      animation: fadeUp 0.7s ease forwards;
+    }
+
+    .hero-anim:nth-child(1) {
+      animation-delay: 0.1s;
+    }
+
+    .hero-anim:nth-child(2) {
+      animation-delay: 0.25s;
+    }
+
+    .hero-anim:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    .hero-anim:nth-child(4) {
+      animation-delay: 0.55s;
+    }
+
+    .hero-anim:nth-child(5) {
+      animation-delay: 0.70s;
+    }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ===== LAYOUT HELPERS ===== */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 3.5vw, 42px);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.22;
+    }
+
+    .section-sub {
+      font-size: 16px;
+      color: var(--text-mid);
+      line-height: 1.7;
+      max-width: 560px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    /* ===== BUTTON STYLES ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      transition: all 0.22s ease;
+    }
+
+    .btn-blue {
+      background: var(--blue);
+      color: var(--white);
+    }
+
+    .btn-blue:hover {
+      background: #1a4fa8;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(37, 99, 200, 0.32);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(200, 168, 75, 0.38);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid rgba(255, 255, 255, 0.55);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--white);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(255, 255, 255, 0.4);
+      padding: 10px 20px;
+      font-size: 14px;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* ===== STICKY NAVIGATION ===== */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      transition: background 0.35s ease, box-shadow 0.35s ease;
+      padding: 0 24px;
+    }
+
+    .nav.scrolled {
+      background: var(--navy);
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-logo-mark {
+      width: 40px;
+      height: 40px;
+      background: var(--blue);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--white);
+      letter-spacing: -0.5px;
+    }
+
+    .nav-logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .nav-logo-name {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--white);
+      letter-spacing: 0.04em;
+    }
+
+    .nav-logo-est {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.55);
+      letter-spacing: 0.08em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--white);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      padding: 8px;
+    }
+
+    .nav-hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 72px;
+      left: 0;
+      right: 0;
+      background: var(--navy);
+      padding: 24px;
+      z-index: 999;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .mobile-menu.open {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .mobile-menu a {
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 16px;
+      font-weight: 500;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .mobile-menu .mobile-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .mobile-menu .btn {
+      justify-content: center;
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      background: var(--navy);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      padding: 120px 0 80px;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(74, 144, 217, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(74, 144, 217, 0.06) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: -10%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 900px;
+      height: 600px;
+      background: radial-gradient(ellipse at center, rgba(37, 99, 200, 0.22) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(200, 168, 75, 0.15);
+      border: 1px solid rgba(200, 168, 75, 0.4);
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 18px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(42px, 6vw, 72px);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 span {
+      color: var(--sky);
+    }
+
+    .hero-sub {
+      font-size: 18px;
+      color: rgba(255, 255, 255, 0.72);
+      line-height: 1.75;
+      max-width: 620px;
+      margin: 0 auto 36px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 60px;
+    }
+
+    .hero-hr {
+      border: none;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      margin-bottom: 36px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+
+    .hero-stat {
+      padding: 16px 12px;
+      text-align: center;
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .hero-stat:last-child {
+      border-right: none;
+    }
+
+    .hero-stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .hero-stat-label {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.55);
+      letter-spacing: 0.04em;
+    }
+
+    /* ===== ABOUT SECTION ===== */
+    .about {
+      background: var(--gray-bg);
+      padding: 100px 0;
+    }
+
+    .about-copy h2 {
+      margin-bottom: 20px;
+    }
+
+    .about-copy p {
+      font-size: 16px;
+      color: var(--text-mid);
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    .about-copy p:last-child {
+      margin-bottom: 0;
+    }
+
+    .about-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .about-card-accent {
+      grid-column: 1 / -1;
+      background: var(--navy);
+      border-radius: var(--radius);
+      padding: 32px;
+      text-align: center;
+    }
+
+    .about-card-accent .accent-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 52px;
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .about-card-accent .accent-label {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+
+    .about-card-accent .accent-sub {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    .about-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      border: 1px solid var(--border);
+      transition: transform 0.22s, box-shadow 0.22s;
+    }
+
+    .about-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+
+    .about-card-icon {
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+
+    .about-card-title {
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .about-card-desc {
+      font-size: 13px;
+      color: var(--text-light);
+      line-height: 1.5;
+    }
+
+    /* ===== SERVICES SECTION ===== */
+    .services {
+      background: var(--white);
+      padding: 100px 0;
+    }
+
+    .services-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: end;
+      margin-bottom: 60px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--blue);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+
+    .service-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .service-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--blue-bg);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    .service-title {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .service-desc {
+      font-size: 14px;
+      color: var(--text-mid);
+      line-height: 1.65;
+    }
+
+    /* ===== SPECIALTIES SECTION ===== */
+    .specialties {
+      background: var(--navy);
+      padding: 100px 0;
+    }
+
+    .specialties-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .specialties-header .section-label {
+      color: var(--sky);
+    }
+
+    .specialties-header .section-title {
+      color: var(--white);
+    }
+
+    .specialties-header .section-sub {
+      color: rgba(255, 255, 255, 0.6);
+      margin: 16px auto 0;
+      text-align: center;
+    }
+
+    .specialties-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .specialty-pill {
+      padding: 10px 22px;
+      border: 1.5px solid rgba(74, 144, 217, 0.3);
+      border-radius: 100px;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: default;
+      transition: all 0.22s;
+      background: rgba(37, 99, 200, 0.06);
+    }
+
+    .specialty-pill:hover {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: var(--white);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(37, 99, 200, 0.35);
+    }
+
+    /* ===== WHY PBMS SECTION ===== */
+    .why {
+      background: var(--blue-bg);
+      padding: 100px 0;
+    }
+
+    .why-left .section-sub {
+      margin-top: 16px;
+      margin-bottom: 40px;
+    }
+
+    .why-items {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .why-item {
+      display: flex;
+      gap: 20px;
+    }
+
+    .why-num {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      background: var(--blue);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--white);
+      margin-top: 2px;
+    }
+
+    .why-item-title {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .why-item-desc {
+      font-size: 14px;
+      color: var(--text-mid);
+      line-height: 1.6;
+    }
+
+    .metrics-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 36px 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .metrics-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 28px;
+    }
+
+    .metric-row {
+      margin-bottom: 22px;
+    }
+
+    .metric-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .metric-info {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .metric-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-dark);
+    }
+
+    .metric-value {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--blue);
+    }
+
+    .metric-track {
+      height: 8px;
+      background: var(--gray-bg);
+      border-radius: 100px;
+      overflow: hidden;
+    }
+
+    .metric-fill {
+      height: 100%;
+      background: var(--blue);
+      border-radius: 100px;
+      width: 0;
+      transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .metric-fill.denial {
+      background: var(--success);
+    }
+
+    /* ===== CLIENT PORTAL SECTION ===== */
+    .portal {
+      background: var(--white);
+      padding: 100px 0;
+    }
+
+    .portal-mockup {
+      background: var(--navy);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .mockup-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .mockup-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .mockup-dot:nth-child(1) {
+      background: #ff5f57;
+    }
+
+    .mockup-dot:nth-child(2) {
+      background: #febc2e;
+    }
+
+    .mockup-dot:nth-child(3) {
+      background: #28c840;
+    }
+
+    .mockup-title {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.45);
+      margin-left: 8px;
+      letter-spacing: 0.04em;
+    }
+
+    .mockup-stats {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .mockup-stat {
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 8px;
+      padding: 12px 10px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .mockup-stat-val {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .mockup-stat-lbl {
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.45);
+      line-height: 1.3;
+    }
+
+    .mockup-table-title {
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.45);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .mockup-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .mockup-table th {
+      font-size: 10px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.35);
+      text-align: left;
+      padding: 6px 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .mockup-table td {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.75);
+      padding: 8px 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .status-chip {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 100px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .status-paid {
+      background: rgba(34, 197, 94, 0.18);
+      color: #4ade80;
+    }
+
+    .status-pending {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fbbf24;
+    }
+
+    .status-denied {
+      background: rgba(239, 68, 68, 0.18);
+      color: #f87171;
+    }
+
+    .portal-features {
+      padding-left: 0;
+    }
+
+    .portal-features .section-sub {
+      margin-top: 14px;
+      margin-bottom: 32px;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 15px;
+      color: var(--text-dark);
+    }
+
+    .feature-check {
+      width: 24px;
+      height: 24px;
+      background: var(--blue-bg);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* ===== CONTACT SECTION ===== */
+    .contact {
+      background: var(--gray-bg);
+      padding: 100px 0;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .contact-info .section-sub {
+      margin-top: 14px;
+      margin-bottom: 8px;
+    }
+
+    .contact-tiles {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .contact-tile {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .contact-tile-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--blue-bg);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .contact-tile-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-light);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .contact-tile-val {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--navy);
+    }
+
+    .contact-form-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 40px;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-form-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .contact-form-card p {
+      font-size: 14px;
+      color: var(--text-mid);
+      margin-bottom: 28px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      color: var(--text-dark);
+      background: var(--white);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      appearance: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 200, 0.12);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .form-submit {
+      width: 100%;
+      padding: 15px;
+      background: var(--blue);
+      color: var(--white);
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+
+    .form-submit:hover {
+      background: #1a4fa8;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(37, 99, 200, 0.32);
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--navy);
+      padding: 64px 0 0;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-brand-name {
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+
+    .footer-brand-est {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.45);
+      margin-bottom: 16px;
+    }
+
+    .footer-brand-desc {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.55);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .footer-hipaa {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(37, 99, 200, 0.2);
+      border: 1px solid rgba(37, 99, 200, 0.35);
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--sky);
+    }
+
+    .footer-col h4 {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-col ul a {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.55);
+      transition: color 0.2s;
+    }
+
+    .footer-col ul a:hover {
+      color: var(--white);
+    }
+
+    .footer-bottom {
+      padding: 20px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-copy {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    .footer-badges {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .footer-badge {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.4);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* ===== LOGIN MODAL ===== */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(6px);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--white);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 420px;
+      padding: 40px;
+      position: relative;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+      animation: modalIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes modalIn {
+      from {
+        opacity: 0;
+        transform: scale(0.9) translateY(16px);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 32px;
+      height: 32px;
+      background: var(--gray-bg);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      color: var(--text-mid);
+      transition: background 0.2s;
+    }
+
+    .modal-close:hover {
+      background: var(--border);
+    }
+
+    .modal-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .modal-logo-mark {
+      width: 36px;
+      height: 36px;
+      background: var(--navy);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--white);
+    }
+
+    .modal-logo-text {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--navy);
+    }
+
+    .modal-tabs {
+      display: flex;
+      background: var(--gray-bg);
+      border-radius: 8px;
+      padding: 4px;
+      margin-bottom: 28px;
+    }
+
+    .modal-tab {
+      flex: 1;
+      padding: 10px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-mid);
+      text-align: center;
+      transition: all 0.22s;
+    }
+
+    .modal-tab.active {
+      background: var(--white);
+      color: var(--navy);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .modal-panel {
+      display: none;
+    }
+
+    .modal-panel.active {
+      display: block;
+    }
+
+    .modal h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .modal-sub {
+      font-size: 14px;
+      color: var(--text-mid);
+      margin-bottom: 24px;
+    }
+
+    .modal-input-group {
+      margin-bottom: 16px;
+    }
+
+    .modal-input-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+
+    .modal-input-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      color: var(--text-dark);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .modal-input-group input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 200, 0.12);
+    }
+
+    .modal-submit {
+      width: 100%;
+      padding: 14px;
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .modal-submit:hover {
+      background: var(--blue);
+      transform: translateY(-1px);
+    }
+
+    .modal-success {
+      display: none;
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    .modal-success.show {
+      display: block;
+    }
+
+    .success-icon {
+      width: 64px;
+      height: 64px;
+      background: rgba(34, 197, 94, 0.12);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin: 0 auto 16px;
+    }
+
+    .modal-success h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .modal-success p {
+      font-size: 14px;
+      color: var(--text-mid);
+    }
+
+    /* ===== TOAST ===== */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      background: var(--navy);
+      color: var(--white);
+      padding: 16px 22px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 3000;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(80px);
+      opacity: 0;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s;
+      max-width: 360px;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .toast-icon {
+      width: 32px;
+      height: 32px;
+      background: rgba(34, 197, 94, 0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .toast-title {
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+
+    .toast-msg {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+      }
+    }
+
+    @media (max-width: 768px) {
+
+      .nav-links,
+      .nav-actions {
+        display: none;
+      }
+
+      .nav-hamburger {
+        display: flex;
+      }
+
+      .two-col {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .services-header {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero-stat {
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .hero-stat:nth-child(odd) {
+        border-right: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .hero-stat:nth-last-child(-n+2) {
+        border-bottom: none;
+      }
+
+      .about-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .about-card-accent {
+        grid-column: 1;
+      }
+
+      .mockup-stats {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .modal {
+        padding: 28px 24px;
+      }
+
+      .contact-form-card {
+        padding: 28px 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-ctas {
+        flex-direction: column;
+      }
+
+      .hero-ctas .btn {
+        justify-content: center;
+      }
+
+      .specialties-grid {
+        gap: 8px;
+      }
+
+      .specialty-pill {
+        font-size: 13px;
+        padding: 8px 16px;
+      }
+
+      .mockup-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== STICKY NAVIGATION ===== -->
+  <nav class="nav" id="mainNav">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <div class="nav-logo-mark">PB</div>
+        <div class="nav-logo-text">
+          <span class="nav-logo-name">PBMS</span>
+          <span class="nav-logo-est">Est. 2000</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#specialties">Specialties</a></li>
+        <li><a href="#portal">Client Portal</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="btn btn-ghost" onclick="openModal()">Client Login</button>
+        <a href="#contact" class="btn btn-gold" style="padding:10px 20px;font-size:14px;">Get a Free Audit</a>
+      </div>
+      <button class="nav-hamburger" id="hamburger" onclick="toggleMobile()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about" onclick="toggleMobile()">About</a>
+    <a href="#services" onclick="toggleMobile()">Services</a>
+    <a href="#specialties" onclick="toggleMobile()">Specialties</a>
+    <a href="#portal" onclick="toggleMobile()">Client Portal</a>
+    <a href="#contact" onclick="toggleMobile()">Contact</a>
+    <div class="mobile-actions">
+      <button class="btn btn-ghost" onclick="openModal();toggleMobile()">Client Login</button>
+      <a href="#contact" class="btn btn-gold" onclick="toggleMobile()">Get a Free Audit</a>
+    </div>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge hero-anim">⭐ 99% Claims Success Rate · 25+ Years Trusted</div>
+        <h1 class="hero-anim">Revenue Recovery<br /><span>Done Right.</span></h1>
+        <p class="hero-sub hero-anim">PBMS delivers full-cycle Revenue Cycle Management for physician groups, specialty
+          practices, and hospital systems — ensuring maximum reimbursement with zero compliance compromise.</p>
+        <div class="hero-ctas hero-anim">
+          <a href="#contact" class="btn btn-blue">Get a Free Audit →</a>
+          <a href="#services" class="btn btn-outline">View Services</a>
+        </div>
+        <hr class="hero-hr hero-anim" />
+        <div class="hero-stats hero-anim">
+          <div class="hero-stat">
+            <div class="hero-stat-num">99%</div>
+            <div class="hero-stat-label">Claims Success Rate</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">25+</div>
+            <div class="hero-stat-label">Years in Business</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">40+</div>
+            <div class="hero-stat-label">Medical Specialties</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">100%</div>
+            <div class="hero-stat-label">HIPAA Compliant</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="two-col">
+        <div class="about-copy reveal">
+          <span class="section-label">Who We Are</span>
+          <h2 class="section-title">Trusted by Physicians Since 2000</h2>
+          <p>Physician Billing & Management Solutions was founded in 2000 with a single mission: to give clinicians back
+            their time while recovering every dollar they've earned. Over two decades later, we remain a privately held,
+            physician-first practice management company with deep roots in the healthcare revenue cycle.</p>
+          <p>Our team of CPC- and CCS-certified coders, AR specialists, and compliance officers brings unmatched payer
+            expertise across commercial insurers, Medicare, Medicaid, and managed care organizations. We don't use
+            offshore labor — every claim is worked by a credentialed professional based in the United States.</p>
+          <p>From eligibility verification to final payment posting, PBMS manages your entire revenue cycle with
+            transparency, speed, and an obsessive focus on clean claim rates. Our clients average 97% net collection
+            ratios and AR days under 30.</p>
+        </div>
+        <div class="about-cards reveal reveal-d2">
+          <div class="about-card-accent">
+            <div class="accent-num">99%</div>
+            <div class="accent-label">First-Pass Claims Success Rate</div>
+            <div class="accent-sub">Consistently above the national average of 85%</div>
+          </div>
+          <div class="about-card">
+            <div class="about-card-icon">🏥</div>
+            <div class="about-card-title">All Specialties</div>
+            <div class="about-card-desc">Coverage across 40+ medical specialties</div>
+          </div>
+          <div class="about-card">
+            <div class="about-card-icon">🔒</div>
+            <div class="about-card-title">HIPAA Secure</div>
+            <div class="about-card-desc">SOC 2 compliant infrastructure & data encryption</div>
+          </div>
+          <div class="about-card">
+            <div class="about-card-icon">📊</div>
+            <div class="about-card-title">Real-Time Reporting</div>
+            <div class="about-card-desc">Live dashboards with payer-level analytics</div>
+          </div>
+          <div class="about-card">
+            <div class="about-card-icon">⚡</div>
+            <div class="about-card-title">Fast Turnaround</div>
+            <div class="about-card-desc">Claims submitted within 24 hours of service</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES ===== -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="services-header">
+        <div class="reveal">
+          <span class="section-label">What We Do</span>
+          <h2 class="section-title">End-to-End Revenue Cycle Management</h2>
+        </div>
+        <p class="section-sub reveal reveal-d2">From the moment a patient schedules their appointment to the day the
+          final remittance posts, PBMS owns every step of your revenue cycle — so you don't have to.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card reveal reveal-d1">
+          <div class="service-icon">✅</div>
+          <div class="service-title">Eligibility & Authorization</div>
+          <p class="service-desc">Real-time benefits verification and prior authorization management before every
+            service. We eliminate denials at the source by confirming coverage, deductibles, and referral requirements
+            prior to the appointment.</p>
+        </div>
+        <div class="service-card reveal reveal-d2">
+          <div class="service-icon">🩺</div>
+          <div class="service-title">Medical Coding</div>
+          <p class="service-desc">CPC- and CCS-certified coders translate clinical documentation into precise ICD-10,
+            CPT, and HCPCS codes. We conduct quarterly audits to ensure coding accuracy and compliance with the latest
+            CMS guidelines.</p>
+        </div>
+        <div class="service-card reveal reveal-d3">
+          <div class="service-icon">📤</div>
+          <div class="service-title">Claims Submission</div>
+          <p class="service-desc">Clean claims submitted electronically within 24 hours of charge entry. Our scrubbing
+            engine flags errors and edits before transmission, maintaining a clean claim rate above 98% across all
+            payers.</p>
+        </div>
+        <div class="service-card reveal reveal-d4">
+          <div class="service-icon">💳</div>
+          <div class="service-title">Payment Posting</div>
+          <p class="service-desc">Automated ERA processing and manual EOB posting for all remittances. Contractual
+            adjustments, patient responsibility allocations, and secondary billing are handled accurately and on the
+            same business day received.</p>
+        </div>
+        <div class="service-card reveal reveal-d5">
+          <div class="service-icon">📈</div>
+          <div class="service-title">AR Follow-Up</div>
+          <p class="service-desc">Dedicated AR teams work every open claim using payer-specific follow-up protocols. We
+            prioritize aging buckets strategically, keeping your average AR days under 28 and stopping revenue leakage
+            before it compounds.</p>
+        </div>
+        <div class="service-card reveal reveal-d6">
+          <div class="service-icon">🛡️</div>
+          <div class="service-title">Denial Management</div>
+          <p class="service-desc">Every denial is analyzed, categorized, and appealed with clinical documentation
+            support. Our root cause analysis process resolves systemic denial patterns, reducing your overall denial
+            rate to under 3% within 90 days.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SPECIALTIES ===== -->
+  <section class="specialties" id="specialties">
+    <div class="container">
+      <div class="specialties-header reveal">
+        <span class="section-label">Our Expertise</span>
+        <h2 class="section-title">We Bill Across Every Specialty</h2>
+        <p class="section-sub">Our coders hold specialty-specific certifications and maintain active payer contracts
+          across all major medical disciplines.</p>
+      </div>
+      <div class="specialties-grid reveal reveal-d2">
+        <span class="specialty-pill">Cardiology</span>
+        <span class="specialty-pill">Orthopedics</span>
+        <span class="specialty-pill">Gastroenterology</span>
+        <span class="specialty-pill">Neurology</span>
+        <span class="specialty-pill">Oncology</span>
+        <span class="specialty-pill">Radiology</span>
+        <span class="specialty-pill">Dermatology</span>
+        <span class="specialty-pill">Internal Medicine</span>
+        <span class="specialty-pill">Urology</span>
+        <span class="specialty-pill">Pulmonology</span>
+        <span class="specialty-pill">Ophthalmology</span>
+        <span class="specialty-pill">Psychiatry</span>
+        <span class="specialty-pill">OB/GYN</span>
+        <span class="specialty-pill">Podiatry</span>
+        <span class="specialty-pill">Anesthesiology</span>
+        <span class="specialty-pill">Hospitalist</span>
+        <span class="specialty-pill">Physical Therapy</span>
+        <span class="specialty-pill">Urgent Care</span>
+        <span class="specialty-pill">Surgery</span>
+        <span class="specialty-pill">Primary Care</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WHY PBMS ===== -->
+  <section class="why" id="why">
+    <div class="container">
+      <div class="two-col">
+        <div class="why-left reveal">
+          <span class="section-label">Why PBMS</span>
+          <h2 class="section-title">We Don't Just Submit Claims.</h2>
+          <p class="section-sub">We protect your practice's financial health as if it were our own. That means proactive
+            management, transparent reporting, and a partner you can actually reach.</p>
+          <div class="why-items">
+            <div class="why-item">
+              <div class="why-num">1</div>
+              <div>
+                <div class="why-item-title">Dedicated Account Teams</div>
+                <div class="why-item-desc">You work with the same experienced team every day — not a rotating help desk.
+                  Your account manager knows your payer mix, your physicians, and your practice workflows by name.</div>
+              </div>
+            </div>
+            <div class="why-item">
+              <div class="why-num">2</div>
+              <div>
+                <div class="why-item-title">Transparent Reporting</div>
+                <div class="why-item-desc">Monthly executive summaries, real-time portal access, and quarterly
+                  performance reviews ensure you always know exactly where your revenue stands — down to the payer and
+                  provider level.</div>
+              </div>
+            </div>
+            <div class="why-item">
+              <div class="why-num">3</div>
+              <div>
+                <div class="why-item-title">No Long-Term Contracts</div>
+                <div class="why-item-desc">Our month-to-month agreements mean we earn your business every cycle. No
+                  lock-in, no exit penalties — just consistent results that make you want to stay.</div>
+              </div>
+            </div>
+            <div class="why-item">
+              <div class="why-num">4</div>
+              <div>
+                <div class="why-item-title">Compliance First</div>
+                <div class="why-item-desc">Our compliance program is built on HIPAA, OIG guidelines, and payer-specific
+                  coverage policies. Annual audits, staff training, and a zero-tolerance approach to upcoding protect
+                  your practice from risk.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="reveal reveal-d2">
+          <div class="metrics-card">
+            <h3>Performance Benchmarks</h3>
+            <div class="metric-row">
+              <div class="metric-info">
+                <span class="metric-label">First-Pass Acceptance Rate</span>
+                <span class="metric-value">99%</span>
+              </div>
+              <div class="metric-track">
+                <div class="metric-fill" data-target="99"></div>
+              </div>
+            </div>
+            <div class="metric-row">
+              <div class="metric-info">
+                <span class="metric-label">Denial Rate</span>
+                <span class="metric-value">3%</span>
+              </div>
+              <div class="metric-track">
+                <div class="metric-fill denial" data-target="97"></div>
+              </div>
+            </div>
+            <div class="metric-row">
+              <div class="metric-info">
+                <span class="metric-label">Average AR Days</span>
+                <span class="metric-value">28 days</span>
+              </div>
+              <div class="metric-track">
+                <div class="metric-fill" data-target="82"></div>
+              </div>
+            </div>
+            <div class="metric-row">
+              <div class="metric-info">
+                <span class="metric-label">Net Collection Ratio</span>
+                <span class="metric-value">97%</span>
+              </div>
+              <div class="metric-track">
+                <div class="metric-fill" data-target="97"></div>
+              </div>
+            </div>
+            <div class="metric-row">
+              <div class="metric-info">
+                <span class="metric-label">Clean Claim Rate</span>
+                <span class="metric-value">98%</span>
+              </div>
+              <div class="metric-track">
+                <div class="metric-fill" data-target="98"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CLIENT PORTAL ===== -->
+  <section class="portal" id="portal">
+    <div class="container">
+      <div class="two-col">
+        <div class="reveal">
+          <div class="portal-mockup">
+            <div class="mockup-bar">
+              <div class="mockup-dot"></div>
+              <div class="mockup-dot"></div>
+              <div class="mockup-dot"></div>
+              <span class="mockup-title">PBMS Client Portal — Dashboard</span>
+            </div>
+            <div class="mockup-stats">
+              <div class="mockup-stat">
+                <div class="mockup-stat-val">$284.5K</div>
+                <div class="mockup-stat-lbl">Total Billed</div>
+              </div>
+              <div class="mockup-stat">
+                <div class="mockup-stat-val">$271.2K</div>
+                <div class="mockup-stat-lbl">Collected</div>
+              </div>
+              <div class="mockup-stat">
+                <div class="mockup-stat-val">1,847</div>
+                <div class="mockup-stat-lbl">Claims Submitted</div>
+              </div>
+              <div class="mockup-stat">
+                <div class="mockup-stat-val">26</div>
+                <div class="mockup-stat-lbl">AR Days</div>
+              </div>
+              <div class="mockup-stat">
+                <div class="mockup-stat-val">14</div>
+                <div class="mockup-stat-lbl">Open Denials</div>
+              </div>
+            </div>
+            <div class="mockup-table-title">Recent Claims</div>
+            <table class="mockup-table">
+              <thead>
+                <tr>
+                  <th>Claim #</th>
+                  <th>Payer</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>CLM-20847</td>
+                  <td>BlueCross PPO</td>
+                  <td>$1,240</td>
+                  <td><span class="status-chip status-paid">PAID</span></td>
+                </tr>
+                <tr>
+                  <td>CLM-20846</td>
+                  <td>Aetna HMO</td>
+                  <td>$880</td>
+                  <td><span class="status-chip status-pending">PENDING</span></td>
+                </tr>
+                <tr>
+                  <td>CLM-20845</td>
+                  <td>Medicare</td>
+                  <td>$2,100</td>
+                  <td><span class="status-chip status-paid">PAID</span></td>
+                </tr>
+                <tr>
+                  <td>CLM-20844</td>
+                  <td>United Health</td>
+                  <td>$560</td>
+                  <td><span class="status-chip status-denied">DENIED</span></td>
+                </tr>
+                <tr>
+                  <td>CLM-20843</td>
+                  <td>Cigna PPO</td>
+                  <td>$1,780</td>
+                  <td><span class="status-chip status-paid">PAID</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="portal-features reveal reveal-d2">
+          <span class="section-label">Client Portal</span>
+          <h2 class="section-title">Full Visibility Into Your Revenue</h2>
+          <p class="section-sub">Our HIPAA-compliant portal gives practice administrators 24/7 access to real-time
+            billing data, claim status, and financial analytics — all in one secure dashboard.</p>
+          <ul class="feature-list">
+            <li>
+              <div class="feature-check">✓</div> Real-time claims tracking by provider & payer
+            </li>
+            <li>
+              <div class="feature-check">✓</div> AR aging reports segmented by payer bucket
+            </li>
+            <li>
+              <div class="feature-check">✓</div> Denial dashboard with appeal status tracking
+            </li>
+            <li>
+              <div class="feature-check">✓</div> Monthly executive summaries & P&L statements
+            </li>
+            <li>
+              <div class="feature-check">✓</div> Secure document upload for superbills & records
+            </li>
+            <li>
+              <div class="feature-check">✓</div> Payer-level analytics and reimbursement trends
+            </li>
+          </ul>
+          <button class="btn btn-blue" onclick="openModal()">Access Client Portal →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="two-col">
+        <div class="contact-info reveal">
+          <span class="section-label">Get In Touch</span>
+          <h2 class="section-title">Start With a Free Revenue Audit</h2>
+          <p class="section-sub">Not sure if you're leaving money on the table? Our team will perform a complimentary
+            30-day billing audit — no commitment required.</p>
+          <div class="contact-tiles">
+            <div class="contact-tile">
+              <div class="contact-tile-icon">📞</div>
+              <div>
+                <div class="contact-tile-label">Phone</div>
+                <div class="contact-tile-val">(734) 462-0340</div>
+              </div>
+            </div>
+            <div class="contact-tile">
+              <div class="contact-tile-icon">✉️</div>
+              <div>
+                <div class="contact-tile-label">Email</div>
+                <div class="contact-tile-val">info@pbmsbilling.com</div>
+              </div>
+            </div>
+            <div class="contact-tile">
+              <div class="contact-tile-icon">🕐</div>
+              <div>
+                <div class="contact-tile-label">Business Hours</div>
+                <div class="contact-tile-val">Mon–Fri, 8:00 AM – 6:00 PM EST</div>
+              </div>
+            </div>
+            <div class="contact-tile">
+              <div class="contact-tile-icon">🔒</div>
+              <div>
+                <div class="contact-tile-label">Compliance</div>
+                <div class="contact-tile-val">HIPAA Compliant · SOC 2 Certified</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="reveal reveal-d2">
+          <div class="contact-form-card">
+            <h3>Request a Free Audit</h3>
+            <p>Fill out the form below and a billing specialist will contact you within one business day.</p>
+            <form id="contactForm" onsubmit="handleSubmit(event)">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="firstName">First Name</label>
+                  <input type="text" id="firstName" placeholder="Jane" required />
+                </div>
+                <div class="form-group">
+                  <label for="lastName">Last Name</label>
+                  <input type="text" id="lastName" placeholder="Smith" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="practiceName">Practice Name</label>
+                <input type="text" id="practiceName" placeholder="Riverside Medical Group" required />
+              </div>
+              <div class="form-group">
+                <label for="specialty">Specialty</label>
+                <select id="specialty" required>
+                  <option value="" disabled selected>Select your specialty</option>
+                  <option>Cardiology</option>
+                  <option>Orthopedics</option>
+                  <option>Gastroenterology</option>
+                  <option>Neurology</option>
+                  <option>Oncology</option>
+                  <option>Radiology</option>
+                  <option>Dermatology</option>
+                  <option>Internal Medicine</option>
+                  <option>Urology</option>
+                  <option>Pulmonology</option>
+                  <option>Ophthalmology</option>
+                  <option>Psychiatry</option>
+                  <option>OB/GYN</option>
+                  <option>Podiatry</option>
+                  <option>Anesthesiology</option>
+                  <option>Hospitalist</option>
+                  <option>Physical Therapy</option>
+                  <option>Urgent Care</option>
+                  <option>Surgery</option>
+                  <option>Primary Care</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="email">Email Address</label>
+                  <input type="email" id="email" placeholder="jane@practice.com" required />
+                </div>
+                <div class="form-group">
+                  <label for="phone">Phone Number</label>
+                  <input type="tel" id="phone" placeholder="(555) 000-0000" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message"
+                  placeholder="Tell us about your current billing challenges or what you'd like us to evaluate…"></textarea>
+              </div>
+              <button type="submit" class="form-submit">Submit Free Audit Request →</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-name">Physician Billing & Management Solutions</div>
+          <div class="footer-brand-est">Est. 2000 · Trusted by 500+ Practices</div>
+          <p class="footer-brand-desc">PBMS is a full-service Revenue Cycle Management company dedicated to maximizing
+            reimbursement, reducing administrative burden, and keeping physician practices financially healthy.</p>
+          <div class="footer-hipaa">🔒 HIPAA Compliant · SOC 2 Certified</div>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#services">Eligibility & Authorization</a></li>
+            <li><a href="#services">Medical Coding</a></li>
+            <li><a href="#services">Claims Submission</a></li>
+            <li><a href="#services">Payment Posting</a></li>
+            <li><a href="#services">AR Follow-Up</a></li>
+            <li><a href="#services">Denial Management</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#about">About PBMS</a></li>
+            <li><a href="#specialties">Specialties</a></li>
+            <li><a href="#portal">Client Portal</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+            <li><a href="#contact">Free Audit</a></li>
+            <li><a href="#why">Why PBMS</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Compliance</h4>
+          <ul>
+            <li><a href="#">HIPAA Policy</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Security Overview</a></li>
+            <li><a href="#">BAA Agreement</a></li>
+            <li><a href="#">OIG Compliance</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-copy">© 2025 Physician Billing & Management Solutions. All rights reserved.</span>
+        <div class="footer-badges">
+          <span class="footer-badge">🔐 HIPAA Compliant</span>
+          <span class="footer-badge">·</span>
+          <span class="footer-badge">🛡️ Secure Data Handling</span>
+          <span class="footer-badge">·</span>
+          <span class="footer-badge">✓ SOC 2 Type II</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== LOGIN MODAL ===== -->
+  <div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+    <div class="modal" id="modal">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-logo">
+        <div class="modal-logo-mark">PB</div>
+        <div class="modal-logo-text">PBMS Client Portal</div>
+      </div>
+      <div class="modal-tabs">
+        <button class="modal-tab active" id="tabLogin" onclick="switchTab('login')">Login</button>
+        <button class="modal-tab" id="tabReset" onclick="switchTab('reset')">Reset Password</button>
+      </div>
+
+      <!-- Login Panel -->
+      <div class="modal-panel active" id="panelLogin">
+        <div id="loginForm">
+          <h2>Welcome Back</h2>
+          <p class="modal-sub">Sign in to access your billing dashboard and reports.</p>
+          <div class="modal-input-group">
+            <label for="loginEmail">Email Address</label>
+            <input type="email" id="loginEmail" placeholder="you@practice.com" />
+          </div>
+          <div class="modal-input-group">
+            <label for="loginPass">Password</label>
+            <input type="password" id="loginPass" placeholder="••••••••" />
+          </div>
+          <button class="modal-submit" onclick="handleLogin()">Sign In →</button>
+        </div>
+        <div class="modal-success" id="loginSuccess">
+          <div class="success-icon">✓</div>
+          <h3>Welcome Back!</h3>
+          <p>Login successful. Redirecting to your dashboard…</p>
+        </div>
+      </div>
+
+      <!-- Reset Panel -->
+      <div class="modal-panel" id="panelReset">
+        <div id="resetForm">
+          <h2>Reset Password</h2>
+          <p class="modal-sub">Enter your account email and we'll send you a reset link within minutes.</p>
+          <div class="modal-input-group">
+            <label for="resetEmail">Email Address</label>
+            <input type="email" id="resetEmail" placeholder="you@practice.com" />
+          </div>
+          <button class="modal-submit" onclick="handleReset()">Send Reset Link →</button>
+        </div>
+        <div class="modal-success" id="resetSuccess">
+          <div class="success-icon">📧</div>
+          <h3>Check Your Inbox</h3>
+          <p>If an account exists for that email, a reset link has been sent. Check your spam folder if you don't see
+            it.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TOAST ===== -->
+  <div class="toast" id="toast">
+    <div class="toast-icon">✓</div>
+    <div>
+      <div class="toast-title">Request Received!</div>
+      <div class="toast-msg">A billing specialist will contact you within one business day.</div>
+    </div>
+  </div>
+
+  <script>
+    // ===== NAV SCROLL =====
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 30);
+    });
+    nav.classList.add('scrolled'); // always solid for readability
+
+    // ===== MOBILE MENU =====
+    function toggleMobile() {
+      document.getElementById('mobileMenu').classList.toggle('open');
+    }
+
+    // ===== SCROLL REVEAL =====
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // ===== METRIC BARS =====
+    const metricObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.querySelectorAll('.metric-fill').forEach(bar => {
+            const target = bar.getAttribute('data-target');
+            bar.style.width = target + '%';
+          });
+          metricObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+
+    const metricsCard = document.querySelector('.metrics-card');
+    if (metricsCard) metricObserver.observe(metricsCard);
+
+    // ===== MODAL =====
+    function openModal() {
+      document.getElementById('modalOverlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+      // Reset to login tab
+      switchTab('login');
+      document.getElementById('loginSuccess').classList.remove('show');
+      document.getElementById('loginForm').style.display = '';
+      document.getElementById('resetSuccess').classList.remove('show');
+      document.getElementById('resetForm').style.display = '';
+    }
+
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function handleOverlayClick(e) {
+      if (e.target === document.getElementById('modalOverlay')) closeModal();
+    }
+
+    function switchTab(tab) {
+      document.getElementById('tabLogin').classList.toggle('active', tab === 'login');
+      document.getElementById('tabReset').classList.toggle('active', tab === 'reset');
+      document.getElementById('panelLogin').classList.toggle('active', tab === 'login');
+      document.getElementById('panelReset').classList.toggle('active', tab === 'reset');
+    }
+
+    function handleLogin() {
+      const email = document.getElementById('loginEmail').value.trim();
+      const pass = document.getElementById('loginPass').value.trim();
+      if (!email || !pass) {
+        document.getElementById('loginEmail').focus();
+        return;
+      }
+      document.getElementById('loginForm').style.display = 'none';
+      document.getElementById('loginSuccess').classList.add('show');
+      setTimeout(() => { window.location.href = 'dashboard.html'; }, 1400);
+    }
+
+    function handleReset() {
+      const email = document.getElementById('resetEmail').value.trim();
+      if (!email) {
+        document.getElementById('resetEmail').focus();
+        return;
+      }
+      document.getElementById('resetForm').style.display = 'none';
+      document.getElementById('resetSuccess').classList.add('show');
+    }
+
+    // Close modal on Escape
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // ===== TOAST =====
+    function showToast() {
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 4000);
+    }
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      showToast();
+      e.target.reset();
+    }
+  </script>
+</body>
+
+</html>
